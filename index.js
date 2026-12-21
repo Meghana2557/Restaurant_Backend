@@ -19,7 +19,7 @@ app.use("/product",productRoutes)
 app.use("/uploads",express.static('uploads'))
 
 app.use("/",(req,res)=>{
-    res.send(<h1>Hii Welcome!</h1>)
+    res.send("<h1>Hii Welcome!</h1>")
 })
 
 mongoose.connect(process.env.MONGO_URI).then(()=>
