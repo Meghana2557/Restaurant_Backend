@@ -1,5 +1,5 @@
 const express = require('express')
-const firmController = require("../controllers/FirmController.js");
+const firmController = require("../controllers/firmController.js");
 const verifyToken = require("../middlewares/verifyToken")
 
 const router = express.Router()
