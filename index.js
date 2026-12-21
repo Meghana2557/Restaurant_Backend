@@ -11,12 +11,16 @@ const path = require("path")
 dotenv.config()
 const PORT = process.env.PORT || 5500
 
+
 app.use(bodyparser.json())
 app.use("/vendor",vendorRoutes)
 app.use("/firm",frimRoutes)
 app.use("/product",productRoutes)
 app.use("/uploads",express.static('uploads'))
 
+app.use("/",(req,res)=>{
+    res.send(<h1>Hii Welcome!</h1>)
+})
 
 mongoose.connect(process.env.MONGO_URI).then(()=>
 app.listen(PORT,()=>{
