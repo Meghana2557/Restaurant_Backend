@@ -40,7 +40,7 @@ const vendorLogin = async(req,res)=>{
         const token = jwt.sign({vendorId:vendor._id},secretkey,{expiresIn:"1h"})
         
 
-        res.status(200).json({success:"Login successful"},token)
+        res.status(200).json({success:"Login successful",token})
         console.log("token",token)
 
     }catch(error){
