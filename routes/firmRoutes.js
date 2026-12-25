@@ -1,18 +1,22 @@
-const express = require('express')
-const firmController = require("../controllers/firmController.js");
-const verifyToken = require("../middlewares/verifyToken")
 
-const router = express.Router()
+const express = require("express");
+const firmController = require("../controllers/firmController");
+const verifyToken = require("../middlewares/verifyToken");
 
-router.post("/add-firm", verifyToken, firmController.addFirm);
+const router = express.Router();
 
-router.get('/uploads/:imageName',(req,res)=>{
-    const imageName = req.params.imageName
-    res.headersSent('Content-Type','image/jpeg')
-    res.sendFile(path.join(__dirname,"..","uploads",imageName))
-})
+// Add a firm (authentication required)
+router.post(
+    "/add-firm",
+    verifyToken,
+    ...firmController.addFirm
+);
 
-router.delete("/:firmId",firmController.deleteFirm)
-
+// Delete a firm (authentication and ownership required)
+router.delete(
+    "/:firmId",
+    verifyToken,
+    firmController.deleteFirm
+);
 
 module.exports = router;

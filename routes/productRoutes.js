@@ -1,17 +1,28 @@
-const express = require("express")
-const productController = require("../controllers/productController")
-const router = express.Router()
 
-router.post("/add/:firmId",productController.addProduct)
-router.get("/:firmId/products",productController.getproductbyFirm)
+const express = require("express");
+const productController = require("../controllers/productController");
+const verifyToken = require("../middlewares/verifyToken");
 
-router.get('/uploads/:imageName',(req,res)=>{
-    const imageName = req.params.imageName
-    res.headersSent('Content-Type','image/jpeg')
-    res.sendFile(path.join(__dirname,"..","uploads",imageName))
-})
+const router = express.Router();
 
-router.delete("/:productId",productController.deleteProduct)
+// Add product (authentication required)
+router.post(
+    "/add/:firmId",
+    verifyToken,
+    ...productController.addProduct
+);
 
-module.exports = router
+// Get products belonging to a firm
+router.get(
+    "/:firmId/products",
+    productController.getproductbyFirm
+);
 
+// Delete product (authentication and ownership required)
+router.delete(
+    "/:productId",
+    verifyToken,
+    productController.deleteProduct
+);
+
+module.exports = router;

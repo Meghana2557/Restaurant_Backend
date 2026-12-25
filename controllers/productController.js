@@ -71,22 +71,43 @@ const getproductbyFirm = async(req,res)=>{
     }
 }
 
-const deleteProduct = async(req,res)=>{
-    try {
-        const productId = req.params.productId
-        const deletedProduct = await Product.findByIdAndDelete(productId)
 
-        if(!deletedProduct){
-            return res.status(404).json({error : "No products found"})
+const deleteProduct = async (req, res) => {
+    try {
+        const productId = req.params.productId;
+
+        // 1. Find the product first
+        const product = await Product.findById(productId);
+
+        if (!product) {
+            return res.status(404).json({
+                error: "No products found"
+            });
         }
 
-        res.status(200).json({deletedProduct})
-    } 
-    catch (error) {
-         console.error(error)
-        return res.status(500).json({message:"internal server error"})
+        // 2. Remove product ID from Firm's product array
+        await Firm.findByIdAndUpdate(
+            product.firm,
+            {
+                $pull: { product: product._id }
+            }
+        );
+
+        // 3. Delete product from Product collection
+        await Product.findByIdAndDelete(productId);
+
+        return res.status(200).json({
+            message: "Product deleted successfully",
+            deletedProduct: product
+        });
+
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({
+            message: "Internal server error"
+        });
     }
-}
+};
 
 
 module.exports = {addProduct: [upload.single('image'),addProduct],getproductbyFirm,deleteProduct};
